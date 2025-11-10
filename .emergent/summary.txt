@@ -1,0 +1,83 @@
+<analysis>
+The AI engineer successfully transitioned the Bubu App to Sabr Haus, implementing significant features and branding changes. Initially, the focus was on refining the Journal Scrapbook, including image resizing fixes and integrating delete functionality. Persistent UI caching and display issues were recurring challenges, often requiring troubleshooting and Metro cache clearing. Subsequently, the app underwent a major transformation with the introduction of a unified Community feed, contact sync, and a comprehensive profile editing feature, all while addressing data persistence bugs. The final phase involved a complete re-branding to Sabr Haus, updating AI prompts, expanding the resource library with rich content, and implementing a new global color scheme and custom fonts. The process highlighted the iterative nature of frontend development and debugging browser caching.
+</analysis>
+
+<product_requirements>
+The Bubu App (rebranded to Sabr Haus) is an AI coaching application for Muslims (21-50) focused on spiritual growth, confidence, and faith connection (sabr, gratitude). It aims to provide an AI coach (Sabr Coach), a searchable Resource Library, and Journaling & Mood Tracking. UI/UX emphasizes modern, calming, thumb-friendly design, accessibility, and tab-based navigation. Recent user requests expanded journaling into a Scrapbook with text, photos, voice notes, mood tracking, AI insights, and privacy settings (Private/Friends/Public). A new Bubu Social community space (rebranded to Community) was introduced, similar to Reddit/Instagram, with posts (text, images, quotes), categories, upvoting/comments, follow/friend systems, and private messaging. The app also requires a complete profile management system with name, city, profile picture, birthday, short bio, and privacy controls, along with a comprehensive library overhaul and a global re-branding to Sabr Haus with a specific color scheme and fonts (Playfair Display, Lato).
+</product_requirements>
+
+<key_technical_concepts>
+- **Frontend**: Expo (React Native), Expo Router (file-based navigation), React Navigation, Zustand (state management), , , Google Fonts, .
+- **Backend**: FastAPI, MongoDB (), Firebase Admin SDK.
+- **AI/LLM**: OpenAI GPT-4o, custom system prompts for Sabr Coach.
+- **Core Features**: Journal Scrapbook (with image uploads, delete), Daily Reminders, Profile Management, Social Feed (Community), Contact Sync, Resource Library.
+</key_technical_concepts>
+
+<code_architecture>
+The application uses a full-stack architecture with an Expo/React Native frontend, FastAPI backend, and MongoDB for data.
+
+**Directory Structure:**
+
+
+**Key Files and Changes:**
+- :
+    - **Importance**: Main backend logic for API endpoints.
+    - **Changes**: Updated  and  models with , , , , , , and  fields. Added comprehensive friend system, contact sync, and social feed endpoints. Updated  to return all user profile fields. Replaced  to reference Sabr Coach. Integrated new, expanded library content by updating the  endpoint.
+- :
+    - **Importance**: New file storing the expanded spiritual resources.
+    - **Changes**: Created to hold 60 new entries (15 Quranic Ayahs, 15 Hadiths, 15 Prophet & Sahabah Stories, 15 Duas), each with text, reference, and a reflection prompt.
+- :
+    - **Importance**: User profile display and interaction.
+    - **Changes**: Added Edit Profile and Friends buttons. Updated to load and display , ,  from . Removed How it Works and Important Note sections, re-branded text to Sabr Haus, and added a Bismillahir Rahmanir Rahim header. The entire component was refactored to use the new  colors and / fonts.
+- :
+    - **Importance**: User's private reflection space.
+    - **Changes**: Fixed  dependency for . Image display was adjusted from  to  and layout changed to full-width to resolve squished photos. Implemented a 5-photo limit and displayed photo count. Refactored to use the global theme and fonts.
+- :
+    - **Importance**: AI coaching chat interface.
+    - **Changes**: Replaced Bubu references with Sabr Haus and Sabr Coach. Changed the tab title to AI Chat and the page header to AI-Powered Sabr Coach. The entire page was restyled with the new  and fonts.
+- :
+    - **Importance**: Displays spiritual resources.
+    - **Changes**: Removed the All filter category. Updated to display the  field for each resource. The component was restyled to use the new  and fonts.
+- :
+    - **Importance**: New community social feed.
+    - **Changes**: Initial creation for a unified feed. Planned to display friends' and public journal entries with user details. Restyled with theme.
+- :
+    - **Importance**: Defines tab-based navigation.
+    - **Changes**: Added a Community tab and kept Social for now. Updated tab bar colors to align with the new theme.
+- :
+    - **Importance**: Screen for editing user profile information.
+    - **Changes**: Created to handle , , , , , . Implemented navigation back to profile after saving. Updated birthday format to MM/DD/YYYY. Integrated  from  to ensure profile data persists. Restyled with theme.
+- :
+    - **Importance**: New screen for displaying friend lists.
+    - **Changes**: Initial creation.
+- :
+    - **Importance**: New screen for searching and adding friends.
+    - **Changes**: Initial creation, focused on search by phone/email.
+- :
+    - **Importance**: Global authentication state management.
+    - **Changes**: Added a  function to re-fetch and update user data in  after profile edits, ensuring persistence across refreshes.
+- :
+    - **Importance**: Centralized theme definition.
+    - **Changes**: New file created to define  (primary, secondary, accent, text, background, etc.) and  (Playfair Display, Lato).
+- :
+    - **Importance**: Root layout for Expo Router.
+    - **Changes**: Integrated  to load custom  and  fonts globally.
+
+</code_architecture>
+
+<pending_tasks>
+- **Bubu Social UI/UX**: Further improve aesthetics, implement user avatars, and enhance filtering by category for the Community feed.
+- **AI Features**: AI mood analysis & insights from journal entries, content moderation for Bubu Social, personalized content/user recommendations, AI-generated discussion prompts, AI-curated and adaptive notifications.
+- **Push Notifications**: Actual delivery of push notifications to user phones (requires development or production build).
+- **Contact Sync UI**: Implement the frontend UI flow for contact synchronization to connect with friends.
+- **Friend Request System**: Fully implement the UI for sending, accepting, and declining friend requests.
+- **Full Theme Application**: Ensure *all* remaining minor UI elements, buttons, and text across *all* screens consistently use the defined  colors and fonts. (This was actively being worked on but had persistent issues).
+</pending_tasks>
+
+<current_work>
+Immediately before this summary request, the AI engineer was addressing a persistent issue where the newly applied global color scheme and custom fonts were not rendering correctly across the entire application, despite repeated attempts to clear cache and restart services. The user confirmed that only the Chat and Profile pages showed updates, but all other pages remained unchanged, and the edit profile page itself was also not themed. The engineer had identified that  replacements for colors had incorrectly added quotes around  (e.g., ) which caused syntax errors, preventing proper styling. The very last action was attempting to fix these specific syntax errors across all files. The problem statement in the system prompt indicates an ongoing error (its saying error) and the engineer is searching for and fixing all similar syntax issues () across the codebase.
+</current_work>
+
+<optional_next_step>
+Fix all remaining syntax errors where color props are quoted (e.g., ).
+</optional_next_step>
